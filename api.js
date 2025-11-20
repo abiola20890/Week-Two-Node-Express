@@ -1,4 +1,5 @@
 require('dotenv').config();
+const path = require('path');
 
 const express = require('express')
 const app = express()
@@ -14,8 +15,12 @@ app.use((req, res, next) => {
 app.get('/protected', (req, res) => {
     res.send('This was logged');
 });
+
+app.use(express.static(path.join(__dirname, 'public'))); // the path for static files(html, css, js, images etc.)   
+
+// routes
 app.get('/', (req, res) => {
-  res.send('My Week Two API!')
+  return res.sendfile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.post('/user', (req, res) => {
